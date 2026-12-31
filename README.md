@@ -3,7 +3,7 @@
 A small Korean study app: flashcards, listening, role play, dictation, and a level test. It installs on a phone like an app and works offline.
 
 - `index.html`: the whole app
-- `vocab.json`: words and grammar from the lessons with Inyoung
+- `vocab.json`: words and grammar, sorted by topic and level
 - `prog.json`: the A1 to C1 topics
 - `listening.json`: dialogues, role plays, similar sounds, and the level test
 - `voices/`: recorded Korean audio in a female and a male voice, plus an index

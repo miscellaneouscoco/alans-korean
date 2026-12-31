@@ -1,6 +1,6 @@
-// Offline cache. The page and lesson files: network first, cache fallback, so updates show up right away.
+// Offline cache. The page and study files: network first, cache fallback, so updates show up right away.
 // Voice recordings are cached by the page itself (cache "voices-v1"), so they are left alone here.
-const CACHE = 'alans-korean-v1', VOICES = 'voices-v1';
+const CACHE = 'alans-korean-v2', VOICES = 'voices-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './vocab.json', './listening.json', './prog.json', './voices/index.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== VOICES).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

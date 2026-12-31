@@ -248,13 +248,14 @@ details.cd[open] summary::after{transform:rotate(-135deg);margin-top:10px}
 @keyframes rpulse{50%{opacity:.65}}
 @media(min-width:700px){#v-home .modes{grid-template-columns:repeat(4,1fr)}.hero{padding:28px}.hero .go{margin-top:40px}.wod .k{font-size:25px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pop,.petal{display:none}}
+.newbox{margin:12px 0}.newbox .nh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.newbox .nh b{display:block;font:700 17px/1.3 var(--round)}.newbox .nh span{font-size:14px;color:var(--soft)}.newbox .chips{margin:0}.rcard em{font-style:normal;font-weight:700;color:var(--ok,#1f8a63)}
 </style>
 </head>
 <body>
 <main>
 <!-- TODAY -->
 <section class="view" id="v-home">
- <div class="top"><div><h1>Alan's Korean</h1><p class="sub" id="hsub" style="margin:0">Lessons with Inyoung</p></div><span class="pill off" id="netpill" hidden>Offline</span><a class="icbtn" href="#set" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></a></div>
+ <div class="top"><div><h1>Alan's Korean</h1><p class="sub" id="hsub" style="margin:0">A little Korean every day</p></div><span class="pill off" id="netpill" hidden>Offline</span><a class="icbtn" href="#set" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></a></div>
  <div class="hero">
   <svg class="art" viewBox="0 0 330 190" aria-hidden="true"><circle cx="262" cy="52" r="26" fill="#ffd45c"/><path d="M40 190c30-40 62-58 96-52 26-44 66-50 98-18 30-24 66-18 96 14v56z" fill="#fff" opacity=".13"/><path d="M120 190c34-34 70-40 104-22 32-24 70-24 106 2v20z" fill="#fff" opacity=".16"/><path d="M184 126V74M178 126h12M176 86h16l-3 12h-10z" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="#ff7a6b"/><path d="M184 74V52" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
   <div class="hello" id="hello" lang="ko">안녕하세요</div><div class="en" id="hellofr">Hello, Alan</div>
@@ -265,6 +266,7 @@ details.cd[open] summary::after{transform:rotate(-135deg);margin-top:10px}
  </div>
  <div class="note" id="inst" hidden><span id="instt"></span><button class="ib" id="instx" aria-label="Dismiss">✕</button></div>
  <div class="stats3"><div><b id="sdue">0</b>to review</div><div><b id="snew">0</b>new</div><div><b id="sstreak">0</b>day streak</div><div><b id="smast">0</b>learned</div></div>
+ <div class="panel newbox" id="newbox" hidden></div>
  <div class="panel wod" id="wod"></div>
  <h2>Practice</h2>
  <div class="chips" id="decks"></div>
@@ -298,7 +300,8 @@ details.cd[open] summary::after{transform:rotate(-135deg);margin-top:10px}
  <h1>Words</h1>
  <nav class="seg" aria-label="Words sections"><a class="on" href="#words">Notebook</a><a href="#gram">Grammar</a><a href="#mine">My words</a></nav>
  <input class="search" id="q" type="search" placeholder="Search in Korean or English" aria-label="Search the notebook" autocomplete="off">
- <div class="chips" id="themes" style="margin-top:10px"></div>
+ <div class="chips" id="wlv" style="margin-top:10px" aria-label="Level"></div>
+ <div class="chips" id="themes" style="margin-top:8px"></div>
  <div id="clist"></div>
 </section>
 
@@ -356,7 +359,7 @@ details.cd[open] summary::after{transform:rotate(-135deg);margin-top:10px}
 <!-- LEVELS -->
 <section class="view" id="v-prog">
  <h1>Levels A1–C1</h1>
- <p class="sub">A complete path from beginner to advanced, separate from your lesson notebook.</p>
+ <p class="sub">A complete path from beginner to advanced, separate from your notebook.</p>
  <div class="chips" id="plv"></div>
  <div id="pbody"></div>
 </section>
@@ -382,7 +385,7 @@ details.cd[open] summary::after{transform:rotate(-135deg);margin-top:10px}
  </div>
  <h2>Photos</h2>
  <div class="panel">
-  <p class="sub" style="margin-top:0">Lesson words show Inyoung's picture. Words you add show yours. Photos stay on this phone.</p>
+  <p class="sub" style="margin-top:0">Notebook words show Inyoung's picture. Words you add show yours. Photos stay on this phone.</p>
   <div class="set"><span class="avset" id="av-iy-box"></span><div class="player" style="margin:0"><label class="btn sm">Choose photo<input type="file" accept="image/*" data-av="iy" hidden></label><button class="btn sm" data-avdel="iy">Remove</button></div></div>
   <div class="set"><span class="avset" id="av-me-box"></span><div class="player" style="margin:0"><label class="btn sm">Choose photo<input type="file" accept="image/*" data-av="me" hidden></label><button class="btn sm" data-avdel="me">Remove</button></div></div>
  </div>
@@ -393,7 +396,7 @@ details.cd[open] summary::after{transform:rotate(-135deg);margin-top:10px}
   <div class="set"><span>Restore</span><label class="btn sm">Choose file<input type="file" id="simp" accept=".json,application/json" hidden></label></div>
   <div class="set"><span>Reset progress</span><button class="btn sm" id="sreset" style="color:var(--err)">Reset</button></div>
  </div>
- <h2>Lesson content</h2>
+ <h2>Study content</h2>
  <div class="panel">
   <div class="set"><span>Notebook<small id="sver"></small></span><button class="btn sm" id="supd">Check for updates</button></div>
   <div class="set"><span>Import an update<small>A vocab.json file</small></span><label class="btn sm">Choose file<input type="file" id="svocab" accept=".json,application/json" hidden></label></div>
@@ -458,19 +461,19 @@ async function saveVoices(quiet){await vxReady;if(!VX||SAVING)return;SAVING=true
  try{const c=await caches.open(VCACHE);for(const u of all){if(!await c.match(u)){const r=await fetch(u);if(!r.ok||r.status===206)throw 0;await c.put(u,r)}n++;b.textContent=Math.round(n/all.length*100)+'%'}if(!quiet)toast('Voices saved. They now work offline.')}
  catch(e){if(!quiet)toast('The download stopped. Check your connection and try again.')}SAVING=false;renderVoff()}
 async function renderVoff(){await vxReady;const b=$('#voff');if(!VX){b.disabled=true;return}const ok=await savedPacks()>=packs().length;b.textContent=ok?'Saved ✓':'Save to phone';b.disabled=ok;$('#voffs').textContent=ok?'All recordings are on this phone':`About ${VX.mb} MB. Wi-Fi recommended.`}
-const coursOf=c=>String(c||'').split('·').map(x=>parseInt(x)).filter(n=>!isNaN(n));
+
 
 /* ---------- data ---------- */
 function build(){
  ITEMS=[];
- D.sections.forEach(s=>s.items.forEach(i=>ITEMS.push({id:i.ko,ko:i.ko,fr:i.fr,ic:i.ic,c:i.c,th:s.title,lv:i.lv||'A2'})));
- D.nombres.forEach(i=>ITEMS.push({id:i.ko,ko:i.ko,fr:i.fr,ic:i.ic,c:i.c,th:'Numbers',lv:i.lv||'A1'}));
- D.grammaire.forEach(g=>g.rows.forEach(r=>ITEMS.push({id:'G:'+r.form,ko:r.form,fr:r.sens,exk:r.ex,ex:r.ex+' — '+r.tr,ic:r.ic,c:r.c,th:'Grammar',gram:1,lv:r.lv||'B1'})));
- OWN.filter(o=>!o.del).forEach(o=>ITEMS.push({id:'M:'+o.ko,ko:o.ko,fr:o.fr,ic:o.ic||'✏️',c:'',th:o.th||'My words',own:1,lv:'A2'}));
- const last=D.cours[D.cours.length-1];
- $('#hsub').textContent=`Lessons 1–${last.n} with Inyoung`;
- $('#sver').textContent=`${ITEMS.length} entries · updated ${new Date(D.updated+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}`;
- const decks=[['today','Today'],['all','Everything'],['hard','Needs work'],['fav','⭐ Favorites'],['last','Latest lesson ('+last.n+')'],['mine','✏️ My words'],...D.sections.map(s=>['th:'+s.title,[...s.icon][0]+' '+s.title]),['th:Numbers','🔢 Numbers'],['th:Grammar','📐 Grammar']];
+ D.sections.forEach(s=>s.items.forEach(i=>ITEMS.push({id:i.ko,ko:i.ko,fr:i.fr,ic:i.ic,a:i.a||'',nb:1,th:s.title,lv:i.lv||'A2'})));
+ D.nombres.forEach(i=>ITEMS.push({id:i.ko,ko:i.ko,fr:i.fr,ic:i.ic,a:i.a||'',nb:1,th:'Numbers',lv:i.lv||'A1'}));
+ D.grammaire.forEach(g=>g.rows.forEach(r=>ITEMS.push({id:'G:'+r.form,ko:r.form,fr:r.sens,exk:r.ex,ex:r.ex+' — '+r.tr,ic:r.ic,a:r.a||'',nb:1,th:'Grammar',gram:1,lv:r.lv||'B1'})));
+ OWN.filter(o=>!o.del).forEach(o=>ITEMS.push({id:'M:'+o.ko,ko:o.ko,fr:o.fr,ic:o.ic||'✏️',th:o.th||'My words',own:1,lv:'A2'}));
+ ITEMS.sort((a,b)=>lvKey(a)-lvKey(b)); /* easiest first; words he added himself come before everything */
+ $('#hsub').textContent=`${ITEMS.length.toLocaleString('en-US')} cards, from easy to advanced`;
+ $('#sver').textContent=`${ITEMS.length} entries · updated ${new Date(D.updated.slice(0,10)+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}`;
+ const decks=[['today','Today'],['all','Everything'],...LVS.slice(0,3).map(l=>['lv:'+l,l]),['hard','Needs work'],['fav','⭐ Favorites'],...(newItems().length?[['last','✨ New for you']]:[]),['mine','✏️ My words'],...D.sections.map(s=>['th:'+s.title,[...s.icon][0]+' '+s.title]),['th:Numbers','🔢 Numbers'],['th:Grammar','📐 Grammar']];
  $('#decks').innerHTML=decks.map(([k,l])=>`<button class="chip${k===deck?' on':''}" data-k="${esc(k)}">${esc(l)}</button>`).join('');
  const ths=['All','⭐ Favorites',...D.sections.map(s=>s.title),'Numbers','Pronunciation'];
  $('#themes').innerHTML=ths.map((t,i)=>`<button class="chip${i?'':' on'}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
@@ -479,6 +482,7 @@ function build(){
 }
 const st=id=>SRS[id]||null;
 const LVS=['A1','A2','B1','B2','C1'],LVI=l=>Math.max(0,LVS.indexOf(l||'A2'));
+const lvKey=i=>i.own?-1:LVI(i.lv),newItems=()=>D&&D.batch?ITEMS.filter(i=>i.a===D.batch):[];
 function freshPool(){return ITEMS.filter(i=>!st(i.id)&&!i.gram)}
 function lvStats(){return LVS.map(L=>{const its=PITEMS.filter(i=>i.lv===L),k=its.filter(i=>(st(i.id)||{}).box>=3).length;return {L,n:its.length,k,r:its.length?k/its.length:0}})}
 function vocLevel(){const S=lvStats();let e=-1;for(let i=0;i<S.length;i++){if(S[i].n&&S[i].r>=.6)e=i;else break}return e}
@@ -510,8 +514,8 @@ function pool(k=deck){
  if(k==='hard')return ITEMS.filter(i=>{const s=st(i.id);return s&&(s.box<=2||s.lapses>=2)});
  if(k==='fav')return ITEMS.filter(i=>FAV[i.id]>0);
  if(k==='mine')return ITEMS.filter(i=>i.own);
- if(k==='last'){const n=D.cours[D.cours.length-1].n;return ITEMS.filter(i=>coursOf(i.c).includes(n))}
- if(k.startsWith('c:')){const n=+k.slice(2);return ITEMS.filter(i=>coursOf(i.c).includes(n))}
+ if(k==='last')return newItems();
+ if(k.startsWith('lv:'))return ITEMS.filter(i=>!i.own&&i.lv===k.slice(3));
  return ITEMS.filter(i=>i.th===k.slice(3));
 }
 function grade(item,q,prog){ // q: 0 missed, 1 hard, 2 easy
@@ -553,16 +557,22 @@ function renderHome(){
  $('#ringc').style.strokeDashoffset=327-327*Math.min(1,L.r/CFG.goal);
  $('#sdue').textContent=due;$('#snew').textContent=fresh;$('#sstreak').textContent=streak();$('#smast').textContent=mastered();
  $('#hmsg').textContent=L.r>=CFG.goal?'You hit today’s goal! 참 잘했어요':(due+fresh?`${due+fresh} card${due+fresh>1?'s':''} waiting for you today`:'All caught up! Practice freely anytime.');
- greet();wod();
+ greet();wod();newBox();
 }
 
+/* what was added in the latest update, topic by topic */
+function newBox(){const N=newItems().filter(i=>!i.gram&&!st(i.id)),b=$('#newbox');b.hidden=!N.length;if(!N.length)return;
+ const T=[...D.sections.map(s=>s.title),'Numbers'].map(t=>[t,N.filter(i=>i.th===t).length]).filter(x=>x[1]);
+ b.innerHTML=`<div class="nh"><div><b>✨ New for you</b><span>${N.length} new card${N.length>1?'s':''} in ${T.length} topic${T.length>1?'s':''}, easiest first</span></div><button class="btn sm pri" data-newgo="last">Start</button></div><div class="chips">${T.map(([t,n])=>`<button class="chip" data-newgo="th:${esc(t)}">${esc(topicIc(t))} ${esc(t)} · ${n}</button>`).join('')}</div>`}
+const topicIc=t=>{const s=D.sections.find(s=>s.title===t);return s?[...s.icon][0]:'🔢'};
+$('#newbox').addEventListener('click',e=>{const b=e.target.closest('[data-newgo]');if(!b)return;deck=b.dataset.newgo;$$('#decks .chip').forEach(c=>c.classList.toggle('on',c.dataset.k===deck));startSession('cards')});
 /* ---------- session ---------- */
 let S=null;
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function startSession(mode,opt){
  if(opt&&opt.prog)return startProg(mode,opt);
  let p=pool();
- if(deck!=='today')p=shuffle(p.slice()).sort((a,b)=>((st(a.id)||{box:-1}).box)-((st(b.id)||{box:-1}).box)).slice(0,20);
+ if(deck!=='today')p=(deck==='last'||deck.startsWith('lv:')?p.slice():shuffle(p.slice())).sort((a,b)=>((st(a.id)||{box:-1}).box)-((st(b.id)||{box:-1}).box)||lvKey(a)-lvKey(b)).slice(0,20);
  if(mode==='listen'||mode==='write')p=p.filter(i=>!i.gram);
  if(mode==='write')p=p.filter(i=>!/\.\.\.|…/.test(i.ko));
  let free=false;
@@ -582,10 +592,10 @@ function next(){
  if(S.mode==='cards')cardsView(b,i,d);else if(S.mode==='quiz')quizView(b,i,d==='pk'?'kf':d);else if(S.mode==='listen')listenView(b,i);else writeView(b,i);
 }
 function after(q){if(q===2&&Math.random()<.35)pop(pick(YAY));if(S.mode==='listen'&&!S.cur.own&&!S.cur.gram)rec('mot',S.cur.lv,q>0?1:0);if(!S.free||q===0)grade(S.cur,q,!!(S.opt&&S.opt.prog));else{const LG=S.opt&&S.opt.prog?PLOG:LOG,L=LG[today()]||(LG[today()]={r:0,ok:0,n:0});L.r++;L.ok++;LS.set('plog',PLOG);saveAll()}S.done++;if(q>0)S.ok++;else{S.q.splice(Math.min(S.q.length,3),0,S.cur);S.total++}next()}
-const metaT=i=>i.own?'my word':(i.c?'lesson '+i.c:'');
+
 let AV={iy:LS.get('av-iy',''),me:LS.get('av-me','')},AVT=LS.get('avt',{iy:0,me:0});
 const avatar=w=>`<span class="av ${w}">${AV[w]?`<img src="${AV[w]}" alt="">`:(w==='iy'?'인':'A')}</span>`;
-function badge(i){if(i.own)return `<span class="bdg" title="Added by you">${avatar('me')}Me</span>`;if(!i.c)return '';return `<span class="bdg" title="From your lessons with Inyoung">${avatar('iy')}Lesson ${esc(String(i.c).replace(/·/g,', '))}</span>`}
+function badge(i){if(i.own)return `<span class="bdg" title="Added by you">${avatar('me')}Me</span>`;if(!i.nb)return '';return `<span class="bdg" title="From your notebook">${avatar('iy')}${esc(i.th)}</span>`}
 function cardsView(b,i,d){
  const front=d==='kf'?`<div class="pic emo">${esc(i.ic)}</div><div class="big ko">${esc(i.ko)}</div>`:d==='fk'?`<div class="pic emo">${esc(i.ic)}</div><div class="mid">${esc(i.fr)}</div>`:`<div class="pic emo" style="font-size:clamp(90px,16vw,140px)">${esc(i.ic||'❔')}</div><div class="sub">${esc(i.th)}</div>`;
  b.innerHTML=`<div class="stage"><div class="card" id="card" tabindex="0" role="button" aria-label="Flip card"><div class="face">${d==='kf'?'<button class="say" data-say aria-label="Listen">🔊</button>':''}<span class="meta">${badge(i)}</span>${front}<div class="tap">Tap to flip</div></div>
@@ -625,16 +635,18 @@ function writeView(b,i){
 }
 
 /* ---------- notebook ---------- */
-let theme='All';
-const row=(i,del)=>`<div class="it"><div class="e emo">${esc(i.ic)}</div><div class="k ko"><span class="lv l${(st(i.id)||{box:0}).box}"></span>${esc(i.ko)}</div><div class="f">${esc(i.fr)}${badge(i)}${i.lv?`<span class="lvtag">${i.lv}</span>`:''}</div>${/[가-힣]/.test(sayOf(i))?`<button class="ib" data-say="${esc(sayOf(i))}" aria-label="Listen">🔊</button>`:'<span></span>'}${del?`<button class="ib" data-del="${esc(i.ko)}" aria-label="Delete">🗑️</button>`:`<button class="ib star${FAV[i.id]>0?' on':''}" data-fav="${esc(i.id)}" aria-label="Favorite">${FAV[i.id]>0?'★':'☆'}</button>`}</div>`;
+let theme='All',wlv='All';
+const row=(i,del)=>`<div class="it"><div class="e emo">${esc(i.ic)}</div><div class="k ko"><span class="lv l${(st(i.id)||{box:0}).box}"></span>${esc(i.ko)}</div><div class="f">${esc(i.fr)}${i.own?badge(i):''}${i.lv?`<span class="lvtag">${i.lv}</span>`:''}</div>${/[가-힣]/.test(sayOf(i))?`<button class="ib" data-say="${esc(sayOf(i))}" aria-label="Listen">🔊</button>`:'<span></span>'}${del?`<button class="ib" data-del="${esc(i.ko)}" aria-label="Delete">🗑️</button>`:`<button class="ib star${FAV[i.id]>0?' on':''}" data-fav="${esc(i.id)}" aria-label="Favorite">${FAV[i.id]>0?'★':'☆'}</button>`}</div>`;
 function renderCarnet(){
  const n=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');const q=n($('#q').value.trim());
  const groups=[...D.sections.map(s=>({t:s.title,sub:s.sub,ic:s.icon,items:ITEMS.filter(i=>i.th===s.title)})),{t:'Numbers',sub:'Counters and quantities',ic:'🔢',items:ITEMS.filter(i=>i.th==='Numbers')},
   {t:'Pronunciation',sub:'Tricky spots Inyoung pointed out',ic:'🗣️',items:D.prononciation.map(i=>({id:'P:'+i.ko,...i}))},{t:'My words',sub:'Added by you',ic:'✏️',items:ITEMS.filter(i=>i.own&&i.th==='My words')}];
+ $('#wlv').innerHTML=['All',...LVS].map(l=>`<button class="chip${l===wlv?' on':''}" data-wlv="${l}">${l==='All'?'All levels':l}</button>`).join('');
  let html='';
+ if(theme==='All'&&!q){$('#clist').innerHTML=`<div class="pthm">${groups.map(g=>{const a=g.items.filter(i=>wlv==='All'||i.lv===wlv);if(!a.length)return '';const k=a.filter(i=>(st(i.id)||{}).box>=4).length,ls=LVS.filter(l=>a.some(i=>i.lv===l)),nw=a.filter(i=>i.a&&i.a===D.batch&&!st(i.id)).length;return `<button class="rcard" data-topic="${esc(g.t)}"><span class="emo">${esc([...g.ic][0])}</span><div><b>${esc(g.t)}</b><span>${esc(g.sub)}</span><span>${a.length} card${a.length>1?'s':''} · ${ls.length>1?ls[0]+'–'+ls[ls.length-1]:ls[0]||''}${g.t==='Pronunciation'?'':' · '+k+' learned'}${nw?` · <em>${nw} new</em>`:''}</span></div></button>`}).join('')||'<p class="empty">Nothing at this level yet.</p>'}</div>`;return}
  for(const g of groups){if(theme!=='All'&&theme!=='⭐ Favorites'&&g.t!==theme)continue;
-  const its=g.items.filter(i=>(!q||n(i.ko+' '+i.fr).includes(q))&&(theme!=='⭐ Favorites'||FAV[i.id]>0));
-  if(its.length)html+=`<h2>${esc(g.t)}<span class="emo">${esc(g.ic)}</span></h2><p class="sub">${esc(g.sub)} · ${its.length} ${its.length>1?'entries':'entry'}</p><div class="list">${its.map(i=>row(i)).join('')}</div>`}
+  const its=g.items.filter(i=>(wlv==='All'||q||i.lv===wlv)&&(!q||n(i.ko+' '+i.fr).includes(q))&&(theme!=='⭐ Favorites'||FAV[i.id]>0));
+  if(its.length)html+=`<h2>${esc(g.t)}<span class="emo">${esc(g.ic)}</span></h2><p class="sub">${esc(g.sub)} · ${its.length} ${its.length>1?'entries':'entry'}</p>${theme===g.t&&!q&&g.t!=='Pronunciation'?`<div class="player"><button class="btn pri" data-study="cards">Study this topic</button><button class="btn" data-study="quiz">Quiz</button><button class="btn" data-study="listen">Listening</button></div>`:''}<div class="list">${its.map(i=>row(i)).join('')}</div>`}
  $('#clist').innerHTML=html||'<p class="empty"><span class="emo">🔍</span>No matches. Try another word.</p>';
 }
 function renderGram(){
@@ -673,6 +685,9 @@ document.addEventListener('click',e=>{
 });
 $('#q').addEventListener('input',renderCarnet);
 $('#themes').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;theme=b.dataset.t;$$('#themes .chip').forEach(c=>c.classList.toggle('on',c===b));renderCarnet()});
+$('#wlv').addEventListener('click',e=>{const b=e.target.closest('[data-wlv]');if(b){wlv=b.dataset.wlv;renderCarnet()}});
+$('#clist').addEventListener('click',e=>{let b=e.target.closest('[data-topic]');if(b){theme=b.dataset.topic;$$('#themes .chip').forEach(c=>{const on=c.dataset.t===theme;c.classList.toggle('on',on);if(on)c.parentElement.scrollLeft=c.offsetLeft-60});renderCarnet();scrollTo(0,0);return}
+ b=e.target.closest('[data-study]');if(b){deck='th:'+theme;$$('#decks .chip').forEach(c=>c.classList.toggle('on',c.dataset.k===deck));startSession(b.dataset.study)}});
 $('#addf').addEventListener('submit',e=>{e.preventDefault();const ko=$('#nko').value.trim(),fr=$('#nfr').value.trim();if(!ko||!fr)return;
  if(ITEMS.some(i=>i.ko===ko)){toast('That word is already in your notebook');return}
  OWN=OWN.filter(o=>o.ko!==ko);OWN.push({ko,fr,ic:$('#nic').value.trim(),th:$('#nth').value,added:Date.now(),t:Date.now()});saveAll();build();e.target.reset();toast('Added: '+ko)});
@@ -694,10 +709,10 @@ function instHint(){if(STANDALONE||LS.get('noinst',0))return;const ios=/iPhone|i
  $('#inst').hidden=false;const b=$('#instb');if(b)b.onclick=()=>{BIP.prompt();$('#inst').hidden=true}}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;instHint()});$('#instx').onclick=()=>{LS.set('noinst',1);$('#inst').hidden=true};instHint();
 function readFile(inp,cb){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{cb(JSON.parse(r.result))}catch(e){toast('That file couldn’t be read')}inp.value=''};r.readAsText(f)}
-function useVocab(j,src){if(!j||!j.sections||!j.cours){toast('That file isn’t a notebook');return false}
+function useVocab(j,src){if(!j||!j.sections||!j.updated){toast('That file isn’t a notebook');return false}
  if(D&&j.updated<D.updated&&src!=='boot'){toast('That file is older than your notebook');return false}
- const newer=!D||j.updated>D.updated||j.lastCourse>D.lastCourse;D=j;LS.set('vocab',j);build();return newer}
-$('#svocab').onchange=e=>readFile(e.target,j=>{if(useVocab(j,'file'))toast(`Notebook updated: lessons 1–${j.lastCourse}`)});
+ const newer=!D||j.updated>D.updated;D=j;LS.set('vocab',j);build();return newer}
+$('#svocab').onchange=e=>readFile(e.target,j=>{if(useVocab(j,'file'))toast('Your notebook was updated')});
 $('#supd').onclick=()=>checkUpdate(true);
 $('#sexp').onclick=async()=>{const data=JSON.stringify({app:'dj',when:new Date().toISOString(),srs:SRS,fav:FAV,own:OWN,log:LOG,plog:PLOG,dlg:DLG,ev:EV,role:ROLE,real:RL,cfg:CFG,av:AV});
  try{if(/claude/.test(location.hostname))throw 0;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='alans-korean-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();toast('Backup saved')}
@@ -705,7 +720,7 @@ $('#sexp').onclick=async()=>{const data=JSON.stringify({app:'dj',when:new Date()
 $('#simp').onchange=e=>readFile(e.target,j=>{if(j.app!=='dj'){toast('That isn’t a backup file');return}SRS=j.srs||{};FAV=j.fav||{};OWN=j.own||[];LOG=j.log||{};PLOG=j.plog||{};LS.set('plog',PLOG);DLG=j.dlg||{};LS.set('dlg',DLG);EV=Object.assign({r:[],tests:[],u:{}},j.ev||{});LS.set('ev',EV);ROLE=j.role||{};LS.set('role',ROLE);RL=Object.assign({lines:[]},j.real||{});LS.set('real',RL);CFG.t=Date.now();CFG=Object.assign(CFG,j.cfg||{});if(j.av){AV=j.av;LS.set('av-iy',AV.iy||'');LS.set('av-me',AV.me||'');renderAv()}saveAll();build();toast('Progress restored')});
 $('#sreset').onclick=()=>{const b=$('#sreset');if(b.dataset.c){SRS={};LOG={};PLOG={};LS.set('plog',PLOG);DLG={};LS.set('dlg',DLG);EV={r:[],tests:[],u:{}};LS.set('ev',EV);ROLE={};LS.set('role',ROLE);saveAll();build();b.textContent='Reset';delete b.dataset.c;toast('Progress reset')}else{b.dataset.c=1;b.textContent='Tap again to confirm';setTimeout(()=>{b.textContent='Reset';delete b.dataset.c},4000)}};
 /* avatars */
-function renderAv(){$('#av-iy-box').innerHTML=avatar('iy')+'<span><b>Inyoung</b><small>lesson words</small></span>';$('#av-me-box').innerHTML=avatar('me')+'<span><b>Alan</b><small>words you added</small></span>'}
+function renderAv(){$('#av-iy-box').innerHTML=avatar('iy')+'<span><b>Inyoung</b><small>notebook words</small></span>';$('#av-me-box').innerHTML=avatar('me')+'<span><b>Alan</b><small>words you added</small></span>'}
 document.addEventListener('change',e=>{const inp=e.target.closest('[data-av]');if(!inp||!inp.files[0])return;const w=inp.dataset.av,f=inp.files[0],img=new Image(),u=URL.createObjectURL(f);
  img.onload=()=>{const c=document.createElement('canvas'),S=128;c.width=c.height=S;const x=c.getContext('2d'),m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S,S);
   AV[w]=c.toDataURL('image/jpeg',.85);LS.set('av-'+w,AV[w]);AVT[w]=Date.now();LS.set('avt',AVT);syncSoon();URL.revokeObjectURL(u);inp.value='';renderAv();build();toast('Photo saved on this phone')};
@@ -1014,7 +1029,7 @@ const isKo=s=>/[ㄱ-ㆎ가-힣]/.test(s);
 function trAdd(ko,fr){$('#nko').value=ko;$('#nfr').value=fr;$('#addf').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>$('#nfr').focus(),350);toast('Check it, then tap “Add to notebook”')}
 function trRow(ko,fr,src,addable){const own=OWN.some(o=>!o.del&&o.ko===ko);return `<div class="trrow"><div><div class="ko">${esc(ko)}</div><div>${esc(fr)}</div>${src?`<small>${esc(src)}</small>`:''}</div><div style="display:flex;gap:6px"><button class="btn sm" data-say="${esc(ko)}" aria-label="Listen">🔊</button>${addable&&!own?`<button class="btn sm" data-tradd="${esc(ko)}" data-trfr="${esc(fr)}">＋ Add</button>`:own?'<span class="pill">added</span>':''}</div></div>`}
 async function translate(q){const box=$('#trres');q=q.trim();if(!q){box.innerHTML='';return}const ko=isKo(q),nq=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
- const all=[...ITEMS.filter(i=>!i.gram).map(i=>({...i,src:i.own?'My words':'Inyoung’s lessons'})),...PITEMS.map(i=>({...i,src:'Level '+i.lv+' · '+i.th}))];
+ const all=[...ITEMS.filter(i=>!i.gram).map(i=>({...i,src:i.own?'My words':'Notebook · '+i.th})),...PITEMS.map(i=>({...i,src:'Level '+i.lv+' · '+i.th}))];
  const k=nq(q),wh=i=>nq(i.fr).split(/[^a-z']+/).includes(k)?0:1,loc=all.filter(i=>ko?i.ko.includes(q):nq(i.fr).includes(k)).sort((a,b)=>ko?a.ko.length-b.ko.length:wh(a)-wh(b)||a.fr.length-b.fr.length).slice(0,8);
  const links=`<div class="player" style="margin-top:12px"><a class="btn sm" target="_blank" rel="noopener" href="https://papago.naver.com/?sk=${ko?'ko':'en'}&tk=${ko?'en':'ko'}&st=${encodeURIComponent(q)}">Papago ↗</a><a class="btn sm" target="_blank" rel="noopener" href="https://korean.dict.naver.com/koendict/#/search?query=${encodeURIComponent(q)}">Naver Dictionary ↗</a></div>`;
  box.innerHTML=(loc.length?`<div class="trh">In your app</div>${loc.map(i=>trRow(i.ko,i.fr,i.src,!i.own)).join('')}`:'')+`<div class="trh">Machine translation</div><div id="trmt"><p class="sub">${navigator.onLine?'Translating…':'You’re offline, so only words already in the app can be found.'}</p></div>`+links;
@@ -1070,14 +1085,14 @@ async function loadEcoute(){try{const r=await fetch('listening.json?t='+Date.now
 /* ---------- progress summary to send to Inyoung ---------- */
 function syncSoon(){}
 $('#shbtn').onclick=async()=>{const e=estLevel(),T=today();let wk=0,days=0;for(let d=T-6;d<=T;d++){const n=((LOG[d]||{}).r||0)+((PLOG[d]||{}).r||0);wk+=n;if(n)days++}
- const s=streak(),text=`Alan's Korean progress 🇰🇷\nLevel: ${e.txt} (vocabulary ${lvTxt(e.v)}, listening ${lvTxt(e.e)})\nLesson words learned: ${mastered()} of ${ITEMS.length}\nThis week: ${wk} answer${wk===1?'':'s'} on ${days} day${days===1?'':'s'}\nStreak: ${s} day${s===1?'':'s'}`;
+ const s=streak(),text=`Alan's Korean progress 🇰🇷\nLevel: ${e.txt} (vocabulary ${lvTxt(e.v)}, listening ${lvTxt(e.e)})\nWords learned: ${mastered()} of ${ITEMS.length}\nThis week: ${wk} answer${wk===1?'':'s'} on ${days} day${days===1?'':'s'}\nStreak: ${s} day${s===1?'':'s'}`;
  if(navigator.share){try{await navigator.share({text})}catch(e){}return}
  try{await navigator.clipboard.writeText(text);toast('Copied. Paste it into a message to Inyoung.')}catch(e){toast('Sharing isn’t available here')}};
 /* online / updates */
 function net(){const on=navigator.onLine;$('#netpill').hidden=on;if(on){checkUpdate(false);loadProg()}}
 async function checkUpdate(manual){try{const r=await fetch('vocab.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
- if(D&&j.updated<=D.updated&&j.lastCourse<=D.lastCourse){if(manual)toast('Your notebook is up to date');return}
- if(useVocab(j,'net'))toast(`Your notebook was updated (lessons 1–${j.lastCourse})`)}catch(e){if(manual)toast(navigator.onLine?'No update available':'You’re offline. Try again later.')}}
+ if(D&&j.updated<=D.updated){if(manual)toast('Your notebook is up to date');return}
+ if(useVocab(j,'net'))toast('New cards were added to your notebook ✨')}catch(e){if(manual)toast(navigator.onLine?'No update available':'You’re offline. Try again later.')}}
 window.addEventListener('online',net);window.addEventListener('offline',net);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* boot: cached copy first (works offline), then network */
